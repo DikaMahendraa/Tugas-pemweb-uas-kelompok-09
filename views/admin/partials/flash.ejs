@@ -1,0 +1,4 @@
+<%# Pesan dari server ditampilkan sebagai toast oleh ui.js (tidak ada alert() / innerHTML) %>
+<% if (typeof flash !== 'undefined' && flash && flash.message) { %>
+<div hidden data-flash-message="<%= flash.message %>" data-flash-type="<%= flash.type === 'error' ? 'error' : 'success' %>"></div>
+<% } %>

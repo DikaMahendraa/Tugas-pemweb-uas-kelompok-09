@@ -1,0 +1,9 @@
+    </main>
+  </div>
+</div>
+<%- include('../../partials/ui-modal') %>
+<%# Skrip modul: layout admin (sidebar, tanggal) + modul halaman masing-masing anggota %>
+<script type="module" src="/js/admin.js"></script>
+<% if (typeof pageScript !== 'undefined' && pageScript) { %><script type="module" src="/js/<%= pageScript %>.js"></script><% } %>
+</body>
+</html>

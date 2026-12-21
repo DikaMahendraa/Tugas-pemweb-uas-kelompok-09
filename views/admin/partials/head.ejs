@@ -1,0 +1,23 @@
+<%
+  const __t = typeof pageTitle !== 'undefined' ? pageTitle : 'Admin';
+%><!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= __t %> | CareConnect Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/careconnect-base.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/ui.css">
+  <% if (typeof csrfToken !== 'undefined' && csrfToken) { %><meta name="csrf-token" content="<%= csrfToken %>"><% } %>
+</head>
+<body class="adm">
+<div class="adm-shell">
+  <%- include('sidebar') %>
+  <div class="adm-main">
+    <%- include('topbar') %>
+    <main class="adm-content" id="main">
+      <%- include('flash') %>

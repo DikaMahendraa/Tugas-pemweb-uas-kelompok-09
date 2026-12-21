@@ -1,0 +1,14 @@
+# Dependensi (bisa dibuat ulang dengan npm install)
+node_modules/
+
+# Rahasia: JANGAN pernah di-push. Gunakan .env.example sebagai contoh.
+.env
+.env.*
+!.env.example
+
+# Lain-lain
+.DS_Store
+npm-debug.log*
+coverage/
+*.log
+.vscode/

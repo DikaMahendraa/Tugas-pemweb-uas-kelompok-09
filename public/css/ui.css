@@ -1,0 +1,64 @@
+/* CareConnect - ui.css : custom modal, toast, dan indikator validasi (dipakai semua halaman) */
+.ui-no-scroll { overflow: hidden; }
+
+/* Modal: selalu ada di HTML, disembunyikan CSS; class is-open membuatnya terlihat */
+.ui-modal {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center; padding: 1rem;
+  background: rgba(16, 29, 44, 0.55);
+  opacity: 0; visibility: hidden;
+  transition: opacity .18s ease, visibility .18s ease;
+}
+.ui-modal.is-open { opacity: 1; visibility: visible; }
+.ui-modal__box {
+  width: min(460px, 100%); background: #fff; color: #1f2a37;
+  border-radius: 14px; box-shadow: 0 20px 60px rgba(16, 29, 44, .3);
+  transform: translateY(8px) scale(.98); transition: transform .18s ease;
+}
+.ui-modal.is-open .ui-modal__box { transform: none; }
+.ui-modal__body { padding: 1.5rem 1.5rem 1rem; }
+.ui-modal__title { margin: 0 0 .4rem; font-size: 1.1rem; font-weight: 700; }
+.ui-modal__text { margin: 0; color: #64748b; font-size: .92rem; line-height: 1.5; }
+.ui-modal__foot { display: flex; justify-content: flex-end; gap: .6rem; padding: 1rem 1.5rem 1.4rem; }
+.ui-btn {
+  font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer;
+  padding: .6rem 1.1rem; border-radius: 10px; border: 1px solid #cbd5e1;
+  background: #fff; color: #1f2a37;
+}
+.ui-btn:hover { background: #f1f5f9; }
+.ui-btn--primary, .ui-btn--danger { border-color: transparent; color: #fff; }
+.ui-btn--primary { background: var(--cc-primary, #2563eb); }
+.ui-btn--primary:hover { background: var(--cc-primary, #2563eb); filter: brightness(.92); }
+.ui-btn--danger { background: #dc2626; }
+.ui-btn--danger:hover { background: #b91c1c; }
+.ui-field-label { display: block; margin-bottom: .35rem; font-size: .85rem; font-weight: 600; }
+.ui-field-select { width: 100%; padding: .6rem .75rem; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; }
+
+/* Toast */
+.ui-toast-stack { position: fixed; top: 1rem; right: 1rem; z-index: 1100; display: flex; flex-direction: column; gap: .6rem; width: min(360px, calc(100vw - 2rem)); }
+.ui-toast {
+  padding: .8rem 1rem; background: #fff; color: #1f2a37; border-radius: 10px;
+  border-left: 4px solid #2563eb; box-shadow: 0 10px 30px rgba(16, 29, 44, .2);
+  font-size: .9rem; opacity: 0; transform: translateX(24px); transition: opacity .25s ease, transform .25s ease;
+}
+.ui-toast.is-show { opacity: 1; transform: none; }
+.ui-toast--success { border-left-color: #16a34a; }
+.ui-toast--error { border-left-color: #dc2626; }
+.ui-toast--info { border-left-color: #2563eb; }
+
+/* Indikator validasi inline (border hijau / merah) + pesan galat */
+.is-valid { border-color: #16a34a !important; box-shadow: 0 0 0 3px rgba(22, 163, 74, .12) !important; }
+.is-invalid { border-color: #dc2626 !important; box-shadow: 0 0 0 3px rgba(220, 38, 38, .12) !important; }
+.ui-error { display: block; margin-top: .3rem; color: #dc2626; font-size: .8rem; }
+.ui-error:empty { display: none; }
+.ui-choice-invalid { outline: 2px solid #dc2626; outline-offset: 4px; border-radius: 8px; }
+
+/* Penghitung & status DOM dinamis */
+.ui-count { margin: 0; padding: .5rem 1rem; color: #64748b; font-size: .85rem; }
+.ui-char-counter { display: block; margin-top: .3rem; text-align: right; color: #64748b; font-size: .78rem; }
+.ui-char-counter.is-limit { color: #dc2626; font-weight: 700; }
+tr[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-modal, .ui-modal__box, .ui-toast { transition: none; }
+}
