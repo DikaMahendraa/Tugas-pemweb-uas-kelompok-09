@@ -66,7 +66,7 @@ if (alertBody) {
 }
 
 /* ============ Halaman detail alert ============ */
-const NOTE_PATTERN = /^(?=[\s\S]*[A-Za-z]{3})[\s\S]{10,2000}$/; // 10-2000 karakter, minimal 3 huruf berurutan
+const NOTE_PATTERN = /^(?=(?:[\s\S]*\p{L}){3})[\s\S]{10,2000}$/u; // 10-2000 karakter, minimal 3 huruf berurutan
 
 const followForm = document.getElementById("followUpForm");
 if (followForm) {
@@ -82,7 +82,7 @@ if (followForm) {
     note.classList.toggle("is-invalid", !valid);
     errorBox.textContent = valid
       ? ""
-      : "Catatan 10-2000 karakter dan memuat minimal 3 huruf berurutan."; // anti-XSS
+      : "Catatan harus berisi 10-2000 karakter dan minimal 3 huruf."; // anti-XSS
     return valid;
   };
 
