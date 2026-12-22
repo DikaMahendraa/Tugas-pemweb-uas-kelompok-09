@@ -38,23 +38,51 @@ if (alertBody) {
   const tableWrap = document.querySelector(".cc-table-wrapper");
   const rows = [...alertBody.rows];
 
-  const applyFilter = () => {
-    const keyword = (searchInput?.value ?? "").trim().toLowerCase();
-    const status = statusSelect?.value ?? "";
-    let shown = 0;
-    rows.forEach((row) => {
-      const visible =
-        row.textContent.toLowerCase().includes(keyword) &&
-        (!status || row.dataset.status === status);
-      row.hidden = !visible;
-      if (visible) shown++;
-    });
-    if (counter)
-      counter.textContent = `${shown} dari ${rows.length} Notifications`;
-    if (emptyBox) emptyBox.hidden = shown > 0;
-    if (tableWrap) tableWrap.hidden = shown === 0;
-  };
+const applyFilter = () => {
+  const keyword = (searchInput?.value ?? "").trim().toLowerCase();
+  const status = statusSelect?.value ?? "";
 
+  let shown = 0;
+  let pending = 0;
+  let highPriority = 0;
+
+  rows.forEach((row) => {
+    const text = row.textContent.toLowerCase();
+
+    const matchesKeyword = text.includes(keyword);
+    const matchesStatus = !status || row.dataset.status === status;
+    const visible = matchesKeyword && matchesStatus;
+
+    row.hidden = !visible;
+
+    if (visible) {
+      shown++;
+
+      if (!["Acknowledged", "Resolved", "Handled"].includes(row.dataset.status)) {
+        pending++;
+      }
+
+      if (["High", "Critical"].includes(row.dataset.priority)) {
+        highPriority++;
+      }
+    }
+  });
+
+  if (counter) {
+    counter.textContent = `${shown} dari ${rows.length} Notifications`;
+  }
+
+  if (emptyBox) emptyBox.hidden = shown > 0;
+  if (tableWrap) tableWrap.hidden = shown === 0;
+
+  const totalCount = document.getElementById("totalAlertCount");
+  const pendingCount = document.getElementById("pendingAlertCount");
+  const priorityCount = document.getElementById("highPriorityCount");
+
+  if (totalCount) totalCount.textContent = shown;
+  if (pendingCount) pendingCount.textContent = pending;
+  if (priorityCount) priorityCount.textContent = highPriority;
+};
   searchInput?.addEventListener("input", applyFilter);
   statusSelect?.addEventListener("change", applyFilter);
   // versi UTS memakai onchange="this.form.submit()" (reload); sekarang submit dibatalkan

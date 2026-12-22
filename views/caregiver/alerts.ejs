@@ -193,7 +193,7 @@
                         <span class="cc-summary-label">Belum Ditangani</span>
                         <div class="cc-summary-icon orange">!</div>
                     </div>
-                    <h2><%= pendingCount %></h2>
+                    <h2 id="pendingAlertCount"><%= pendingCount %></h2>
                     <p>Alerts requiring attention</p>
                 </div>
 
@@ -207,7 +207,7 @@
                             </svg>
                         </div>
                     </div>
-                    <h2><%= alertRows.length %></h2>
+                    <h2 id="totalAlertCount"><%= alertRows.length %></h2>
                     <p>Total alerts in your assignment</p>
                 </div>
 
@@ -222,7 +222,7 @@
                             </svg>
                         </div>
                     </div>
-                    <h2><%= highPriorityCount %></h2>
+                    <h2 id="highPriorityCount"><%= highPriorityCount %></h2>
                     <p>High and critical priority</p>
                 </div>
 
@@ -304,8 +304,12 @@
                                         const alertTime = alert.occurred_at || alert.created_at;
                                     %>
 
-                                    <tr data-href="/caregiver/alerts/<%= alert.id %>" data-status="<%= status %>" style="cursor:pointer">
-
+                                    <tr
+    data-href="/caregiver/alerts/<%= alert.id %>"
+    data-status="<%= status %>"
+    data-priority="<%= priority %>"
+    style="cursor:pointer"
+>
                                         <td>
                                             <div class="cc-resident-cell">
                                                 <div class="cc-resident-avatar">
