@@ -66,7 +66,7 @@ document.querySelector('.adm-queue')?.addEventListener('click', (event) => {
   assignForm.elements.residentId.value = pick.dataset.pickResident;
   document.querySelectorAll('.adm-queue li').forEach((li) => li.classList.remove('is-selected'));
   pick.closest('li').classList.add('is-selected');
-  validateAssign();
+  validateAssign(false);
   assignForm.elements.caregiverId.focus();
 });
 
