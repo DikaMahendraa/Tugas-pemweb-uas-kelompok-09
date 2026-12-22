@@ -25,7 +25,17 @@ deleteAreas.forEach((area) => {
 });
 
 /* ============ 3. Validasi form real-time berbasis Regex ============ */
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => {
+  const date = new Date();
+  const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return localDate.toISOString().slice(0, 10);
+};
+
+const isValidDate = (value) => {
+  const date = new Date(`${value}T00:00:00`);
+  return !Number.isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value;
+};
 
 const rules = {
   fullName: {
@@ -33,10 +43,16 @@ const rules = {
     message: 'Nama 3-60 karakter, diawali huruf, tanpa angka.'
   },
   birthDate: {
-    pattern: /^(19|20)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/,
-    message: 'Tanggal lahir wajib diisi dengan format yang benar.',
-    extra: (value) => value <= today() || 'Tanggal lahir tidak boleh melebihi hari ini.'
-  },
+  pattern: /^(19|20)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/,
+  message: 'Tanggal lahir wajib diisi dengan tanggal kalender yang valid.',
+  extra: (value) => {
+    if (!isValidDate(value)) {
+      return 'Tanggal lahir tidak valid.';
+    }
+
+    return value <= today() || 'Tanggal lahir tidak boleh melebihi hari ini.';
+  }
+},
   address: {
     pattern: /^[\s\S]{10,255}$/,
     message: 'Alamat minimal 10 karakter.'
@@ -59,13 +75,14 @@ const rules = {
 // Mencari <span class="ui-error"> di bawah input; kalau belum ada, dibuat.
 const getErrorElement = (input) => {
   const field = input.closest('.cc-field') ?? input.parentElement;
-  field.querySelectorAll('.cc-error').forEach((el) => el.remove()); // galat lama dari server
   let span = field.querySelector('.ui-error');
+
   if (!span) {
     span = document.createElement('span');
     span.className = 'ui-error';
     field.append(span);
   }
+
   return span;
 };
 
@@ -96,7 +113,6 @@ const validateGender = (form) => {
   group?.classList.toggle('ui-choice-invalid', !checked);
   if (group) {
     const field = group.closest('.cc-field');
-    field.querySelectorAll('.cc-error').forEach((el) => el.remove());
     let span = field.querySelector('.ui-error');
     if (!span) { span = document.createElement('span'); span.className = 'ui-error'; field.append(span); }
     span.textContent = checked ? '' : 'Pilih jenis kelamin.';
