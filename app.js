@@ -11,6 +11,7 @@ const authRoutes = require('./routes/authRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const residentRoutes = require('./routes/residentRoutes');
 const caregiverRoutes = require('./routes/caregiverRoutes');
+const caregiverApiRoutes = require('./routes/caregiverApiRoutes'); // BARU
 
 // Middleware
 app.use(express.urlencoded({ extended: true }));
@@ -40,6 +41,7 @@ app.use('/', authRoutes);
 app.use('/admin', adminRoutes);
 app.use('/admin/residents', residentRoutes);
 app.use('/caregiver', caregiverRoutes);
+app.use('/api/caregivers', caregiverApiRoutes); // BARU
 
 // Halaman utama
 app.get('/', (req, res) => {
