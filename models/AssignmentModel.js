@@ -71,8 +71,30 @@ async function deleteById(id) {
     return result.affectedRows;
 }
 
+// Mengambil satu penugasan berdasarkan ID
+async function getById(id) {
+    const [rows] = await db.execute(`
+        SELECT
+            ca.id,
+            ca.resident_id AS residentId,
+            ca.caregiver_id AS caregiverId,
+            ca.assigned_at AS assignedAt,
+            r.nama AS residentName,
+            u.nama AS caregiverName,
+            u.status AS caregiverStatus
+        FROM care_assignments ca
+        JOIN residents r ON ca.resident_id = r.id
+        JOIN users u ON ca.caregiver_id = u.id
+        WHERE ca.id = ?
+        LIMIT 1
+    `, [id]);
+
+    return rows[0] || null;
+}
+
 module.exports = {
     getAll,
+    getById,
     getUnassignedResidents,
     create,
     update,
